@@ -3,13 +3,13 @@
 往 Qoder（Qoder CN / 桌面版）**agent 自带的核心提示词**里注入策略块的小工具：注入、更新策略、自检、逐字节还原。
 
 
-## 改在哪
+## 注入位置
 
 Qoder 的 agent 运行时是 asar 外置的单个 ESM 文件（Electron 的 `unpacked` 条目直接读磁盘）：
 
 ```
 <安装目录>\resources\app.asar.unpacked\node_modules\@qoder-ai\qoder-cn-agent-sdk\dist\_worker\
-    qoder-worker-runtime.obf.mjs        33 MB，混淆过
+    qoder-worker-runtime.obf.mjs     
 ```
 
 里面拼 system prompt 的只有四个点，工具就改这四处：
@@ -80,7 +80,7 @@ PowerShell 直调时参数更全：
 | `-Kill` / `-StartApp` | 改前结束进程 / 改后拉起 |
 | `-NodeCheck` | 额外跑一次 `node --check`（33 MB 文件会慢，默认不跑） |
 
-## 自检输出
+## 状态自检
 
 ```
 == 自检 ==
@@ -103,7 +103,7 @@ PowerShell 直调时参数更全：
 → REVERTED sha_match=yes
 ```
 
-备份在 `state\backup\qoder-worker-runtime.obf.mjs.bak`（34,838,773 字节，原厂件），还原后逐字节比对哈希。老版本留下的只读标记 / Deny ACL 会被顺手清掉。
+备份在 `state\backup\qoder-worker-runtime.obf.mjs.bak`，还原后逐字节比对哈希。老版本留下的只读标记 / Deny ACL 会被顺手清掉。
 
 ## 注意
 
