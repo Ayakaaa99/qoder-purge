@@ -1,0 +1,17 @@
+# 运行时状态与备份（含机器相关路径 / 原厂运行时副本，不入库）
+state/
+*.bak
+*.orig
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# 系统 / 编辑器杂项
+Thumbs.db
+Desktop.ini
+.DS_Store
+*.swp
+*~
